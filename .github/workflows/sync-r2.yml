@@ -85,6 +85,6 @@ jobs:
           aws s3 sync . "$BUCKET" \
             --endpoint-url "$ENDPOINT" \
             --exclude '.git/*' --exclude '.github/*' --exclude '.githooks/*' \
-            --exclude '*.md' \
+            --exclude '.gitattributes' --exclude '*.md' \
             --cache-control "$CACHE_CONTROL" \
             $size_only --no-progress
