@@ -1,0 +1,38 @@
+name: Immutability
+
+# Assets are served from assets.koine.tools with a one-year cache at the edge
+# AND in the browser, so a path that is live can never be given different bytes.
+# Modifying a tracked asset fails the PR. Adding, renaming, and deleting pass.
+
+on:
+  pull_request:
+
+jobs:
+  no-overwrites:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Reject modified assets
+        env:
+          BYPASS: ${{ contains(github.event.pull_request.labels.*.name, 'allow-overwrite') }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          base=$(git merge-base "origin/$BASE_REF" "$HEAD_SHA")
+
+          if .github/scripts/no-overwrites.sh "$base" "$HEAD_SHA"; then
+            exit 0
+          fi
+
+          if [ "$BYPASS" = "true" ]; then
+            echo "::warning::Overwrite allowed by the 'allow-overwrite' label. Only safe if none of the paths above has ever been fetched or deployed."
+            exit 0
+          fi
+
+          echo "::error::Published assets are immutable — add the change under a new filename, or label this PR 'allow-overwrite' if the path has never been deployed."
+          exit 1

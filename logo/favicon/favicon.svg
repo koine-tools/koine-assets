@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <style>
+    .light { display: inline }
+    .dark { display: none }
+    @media (prefers-color-scheme: dark) {
+      .light { display: none }
+      .dark { display: inline }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ln" x1="148" y1="122" x2="504" y2="902" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15365f"/><stop offset="1" stop-color="#1e3763"/>
+    </linearGradient>
+    <linearGradient id="la" x1="425" y1="122" x2="739" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#684a70"/><stop offset="1" stop-color="#4d3158"/>
+    </linearGradient>
+    <linearGradient id="lc" x1="504" y1="521" x2="875" y2="902" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f5e3c2"/><stop offset="1" stop-color="#ddc39a"/>
+    </linearGradient>
+    <linearGradient id="lv" x1="425" y1="522" x2="504" y2="666" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f15a29"/><stop offset="1" stop-color="#d93e1d"/>
+    </linearGradient>
+    <linearGradient id="dn" x1="148" y1="122" x2="504" y2="902" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#315a96"/><stop offset="1" stop-color="#24477e"/>
+    </linearGradient>
+    <linearGradient id="da" x1="425" y1="122" x2="739" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93749a"/><stop offset="1" stop-color="#72517b"/>
+    </linearGradient>
+    <linearGradient id="dc" x1="504" y1="521" x2="875" y2="902" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8e7"/><stop offset="1" stop-color="#efd9b7"/>
+    </linearGradient>
+    <linearGradient id="dv" x1="425" y1="522" x2="504" y2="666" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7040"/><stop offset="1" stop-color="#ea4a25"/>
+    </linearGradient>
+  </defs>
+  <g class="light">
+    <path fill="url(#lc)" d="M560 460 875 798v104H729L504 666V521Z"/>
+    <path fill="url(#lv)" d="m425 610 79-89v145Z"/>
+    <path fill="url(#ln)" d="M148 122 425 322v288l79 56-356 236Z"/>
+    <path fill="url(#la)" d="M425 322 610 122h265L504 521l-79 89Z"/>
+  </g>
+  <g class="dark">
+    <path fill="url(#dc)" d="M560 460 875 798v104H729L504 666V521Z"/>
+    <path fill="url(#dv)" d="m425 610 79-89v145Z"/>
+    <path fill="url(#dn)" d="M148 122 425 322v288l79 56-356 236Z"/>
+    <path fill="url(#da)" d="M425 322 610 122h265L504 521l-79 89Z"/>
+  </g>
+</svg>

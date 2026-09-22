@@ -1,0 +1,90 @@
+name: Sync to R2
+
+# Mirrors this repo into the `koine` R2 bucket, served at assets.koine.tools.
+#
+# Git stays the source of truth. `aws s3 sync` skips what already exists, so a
+# run that dies halfway continues on re-run.
+#
+# FILENAMES ARE IMMUTABLE. The hostname is cached for a year at the edge and in
+# the browser. Never republish different bytes under a name that is already live.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      refresh_metadata:
+        description: Re-upload every object so Cache-Control is rewritten
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-r2
+
+jobs:
+  no-overwrites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Reject modified assets
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" != "push" ]; then
+            echo "Manual run — no push range to compare."
+            exit 0
+          fi
+          case "$BEFORE" in
+            '' | 0000000000000000000000000000000000000000)
+              echo "New branch — nothing to compare."
+              exit 0
+              ;;
+          esac
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "Previous head is gone (force push?) — nothing to compare."
+            exit 0
+          fi
+          .github/scripts/no-overwrites.sh "$BEFORE" "$HEAD_SHA"
+
+  sync:
+    needs: no-overwrites
+    runs-on: ubuntu-latest
+
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      ENDPOINT: https://a7f5a7e4a28128a12f92019efe7492d7.r2.cloudflarestorage.com
+      BUCKET: s3://koine
+      CACHE_CONTROL: public, max-age=31536000, immutable
+      # A fresh checkout stamps every file with the current mtime, so without
+      # --size-only each push would re-upload the bucket. Size is enough because
+      # content changes under an existing name are forbidden. refresh_metadata
+      # drops that flag so Cache-Control can be rewritten on keys that already
+      # exist with the same byte size.
+      REFRESH_METADATA: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_metadata }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync
+        run: |
+          size_only="--size-only"
+          if [ "$REFRESH_METADATA" = "true" ]; then
+            size_only=""
+          fi
+          # shellcheck disable=SC2086
+          aws s3 sync . "$BUCKET" \
+            --endpoint-url "$ENDPOINT" \
+            --exclude '.git/*' --exclude '.github/*' --exclude '.githooks/*' \
+            --exclude '*.md' \
+            --cache-control "$CACHE_CONTROL" \
+            $size_only --no-progress

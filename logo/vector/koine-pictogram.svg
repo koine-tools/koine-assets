@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Koine folded K pictogram</title>
+  <defs>
+    <linearGradient id="navy" x1="148" y1="122" x2="504" y2="902" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#173862"/>
+      <stop offset="1" stop-color="#213966"/>
+    </linearGradient>
+    <linearGradient id="aubergine" x1="425" y1="122" x2="739" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#705276"/>
+      <stop offset="1" stop-color="#54375f"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="504" y1="521" x2="875" y2="902" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff5df"/>
+      <stop offset="1" stop-color="#ead5b4"/>
+    </linearGradient>
+    <linearGradient id="vermilion" x1="425" y1="522" x2="504" y2="666" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f15a29"/>
+      <stop offset="1" stop-color="#dc421f"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#cream)" d="M560 460 875 798v104H729L504 666V521Z"/>
+  <path fill="url(#vermilion)" d="m425 610 79-89v145Z"/>
+  <path fill="url(#navy)" d="M148 122 425 322v288l79 56-356 236Z"/>
+  <path fill="url(#aubergine)" d="M425 322 610 122h265L504 521l-79 89Z"/>
+</svg>

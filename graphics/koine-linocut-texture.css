@@ -1,0 +1,31 @@
+:root {
+  --koine-surface: #f4ead6;
+  --koine-texture-ink: #272140;
+  --koine-texture-opacity: 0.14;
+}
+
+[data-theme="dark"] {
+  --koine-surface: #161120;
+  --koine-texture-ink: #e8dabe;
+  --koine-texture-opacity: 0.11;
+}
+
+body {
+  background: var(--koine-surface);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--koine-texture-ink);
+  opacity: var(--koine-texture-opacity);
+  -webkit-mask-image: url("./koine-linocut-texture-mask.png");
+  mask-image: url("./koine-linocut-texture-mask.png");
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: 512px 512px;
+  mask-size: 512px 512px;
+}
