@@ -10,6 +10,10 @@ never by a hardcoded path that is not in the generated union.
 Object keys match the paths in this repo. `graphics/spirit/methaphors/` keeps
 that spelling because it is already live.
 
+## Outlined interface pictogram
+
+[`logo/vector/koine-pictogram-outline.svg`](logo/vector/koine-pictogram-outline.svg) is the exact outlined pictogram used in Koine's VS Code sidebar. It uses a 24×24 viewBox, no fill, a 1.5 px `currentColor` stroke, and rounded caps and joins. Inline the SVG to inherit the surrounding text color, or use the file as a CSS mask with `background-color: currentColor`. Its width and height can scale to suit other interfaces.
+
 ## Filenames are immutable
 
 `assets.koine.tools` is cached for **a year at the edge and a year in the
