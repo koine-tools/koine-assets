@@ -14,6 +14,15 @@ that spelling because it is already live.
 
 [`logo/vector/koine-pictogram-outline.svg`](logo/vector/koine-pictogram-outline.svg) is the exact outlined pictogram used in Koine's VS Code sidebar. It uses a 24×24 viewBox, no fill, a 1.5 px `currentColor` stroke, and rounded caps and joins. Inline the SVG to inherit the surrounding text color, or use the file as a CSS mask with `background-color: currentColor`. Its width and height can scale to suit other interfaces.
 
+## Single-color pictogram exports
+
+The monochrome and outlined pictograms are exported at 16, 32, 48, 64, 128, 180, 192, 256, 512, and 1024 px, as `logo/<png|jpg>/<monochrome|outline>-<light|dark>/koine-pictogram-<monochrome|outline>-<light|dark>-<size>.<png|jpg>`. PNGs are transparent. JPGs have a solid background.
+
+| Variant | Use on | Mark | JPG background |
+| --- | --- | --- | --- |
+| `light` | Light surfaces | `#241c28` | `#f4ebd9` |
+| `dark` | Dark surfaces | `#f4ebd9` | `#1a141c` |
+
 ## Filenames are immutable
 
 `assets.koine.tools` is cached for **a year at the edge and a year in the
