@@ -23,6 +23,12 @@ The monochrome and outlined pictograms are exported at 16, 32, 48, 64, 128, 180,
 | `light` | Light surfaces | `#241c28` | `#f4ebd9` |
 | `dark` | Dark surfaces | `#f4ebd9` | `#1a141c` |
 
+## Linocut plates
+
+Every plate in `graphics/spirit/` has a PNG master and two AVIF copies: `<name>.avif` at full size and `<name>-640.avif` at 640 px wide. Pages load the AVIF copies. The PNG is for link previews and browsers without AVIF.
+
+After adding a plate, run `.github/scripts/avif.sh` to write its copies. A blog cover is a 1254×1254 plate named `blog/blog-<post slug>.png`.
+
 ## Filenames are immutable
 
 `assets.koine.tools` is cached for **a year at the edge and a year in the
